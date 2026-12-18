@@ -1,5 +1,6 @@
 (function(){
   const cats = window.CATS;
+  cats.forEach(c => { c.photos = c.photos.map(p => Array.isArray(p) ? {id:p[0], cap:p[1]} : {id:p, cap:''}); });
   document.querySelectorAll('.grid[data-group]').forEach(grid => {
     cats.filter(c => c.group === grid.dataset.group).forEach(c => {
       const b = document.createElement('button');
@@ -16,7 +17,7 @@
 
   const lb = document.getElementById('lb'), img = document.getElementById('lb-img'),
         title = document.getElementById('lb-title'), count = document.getElementById('lb-count'),
-        thumbs = document.getElementById('lb-thumbs');
+        thumbs = document.getElementById('lb-thumbs'), cap = document.getElementById('lb-cap');
   let cur = null, i = 0, lastFocus = null;
 
   function open(c, k){
@@ -25,7 +26,7 @@
     thumbs.innerHTML = '';
     c.photos.forEach((p, n) => {
       const t = document.createElement('img');
-      t.src = `img/t/${p}.jpg`; t.alt = ''; t.loading = 'lazy';
+      t.src = `img/t/${p.id}.jpg`; t.alt = p.cap; t.title = p.cap; t.loading = 'lazy';
       t.addEventListener('click', () => show(n));
       thumbs.appendChild(t);
     });
@@ -36,12 +37,14 @@
   }
   function show(k){
     i = (k + cur.photos.length) % cur.photos.length;
-    img.src = `img/p/${cur.photos[i]}.jpg`;
-    img.alt = `${cur.title}, φωτογραφία ${i+1}`;
+    const ph = cur.photos[i];
+    img.src = `img/p/${ph.id}.jpg`;
+    img.alt = ph.cap || `${cur.title}, φωτογραφία ${i+1}`;
+    cap.textContent = ph.cap; cap.hidden = !ph.cap;
     count.textContent = `${i+1} / ${cur.photos.length}`;
     [...thumbs.children].forEach((t, n) => t.classList.toggle('on', n === i));
     thumbs.children[i].scrollIntoView({block:'nearest', inline:'center'});
-    const nx = new Image(); nx.src = `img/p/${cur.photos[(i+1) % cur.photos.length]}.jpg`;
+    const nx = new Image(); nx.src = `img/p/${cur.photos[(i+1) % cur.photos.length].id}.jpg`;
   }
   function close(fromPop){
     if (lb.hidden) return;
