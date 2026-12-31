@@ -7,7 +7,7 @@
       b.className = 'card';
       b.type = 'button';
       b.innerHTML =
-        `<div class="ph"><img src="img/t/${c.cover}.jpg?v=1231b" alt="${c.title}" loading="lazy"></div>` +
+        `<div class="ph"><img src="img/t/${c.cover}.jpg?v=1231c" alt="${c.title}" loading="lazy"></div>` +
         `<span class="n">${c.photos.length} φωτ.</span>` +
         `<div class="bd"><h3>${c.title}</h3><p>${c.text}</p></div>`;
       b.addEventListener('click', () => open(c, 0));
@@ -26,7 +26,7 @@
     thumbs.innerHTML = '';
     c.photos.forEach((p, n) => {
       const t = document.createElement('img');
-      t.src = `img/t/${p.id}.jpg?v=1231b`; t.alt = p.cap; t.title = p.cap; t.loading = 'lazy';
+      t.src = `img/t/${p.id}.jpg?v=1231c`; t.alt = p.cap; t.title = p.cap; t.loading = 'lazy';
       t.addEventListener('click', () => show(n));
       thumbs.appendChild(t);
     });
@@ -38,13 +38,13 @@
   function show(k){
     i = (k + cur.photos.length) % cur.photos.length;
     const ph = cur.photos[i];
-    img.src = `img/p/${ph.id}.jpg?v=1231b`;
+    img.src = `img/p/${ph.id}.jpg?v=1231c`;
     img.alt = ph.cap || `${cur.title}, φωτογραφία ${i+1}`;
     cap.textContent = ph.cap; cap.hidden = !ph.cap;
     count.textContent = `${i+1} / ${cur.photos.length}`;
     [...thumbs.children].forEach((t, n) => t.classList.toggle('on', n === i));
     thumbs.children[i].scrollIntoView({block:'nearest', inline:'center'});
-    const nx = new Image(); nx.src = `img/p/${cur.photos[(i+1) % cur.photos.length].id}.jpg?v=1231b`;
+    const nx = new Image(); nx.src = `img/p/${cur.photos[(i+1) % cur.photos.length].id}.jpg?v=1231c`;
   }
   function close(fromPop){
     if (lb.hidden) return;
